@@ -233,3 +233,7 @@ This local MVP uses HTML/CSS/JavaScript instead of React, and SQLite instead of 
 
 Do not describe optional integrations or benchmark evaluation as completed until you have enabled and verified them. Be ready to explain each module in an interview.
 
+
+## Vercel hosted portfolio demo
+
+Import this repository into Vercel as a FastAPI project. The root `app.py` exports the ASGI app. The hosted mode uses ephemeral browser-session history instead of shared SQLite, disables arbitrary code execution and provider-backed LLM calls, and runs only the built-in reviewed regression fixtures. Actual Python AST analysis, scikit-learn risk prediction, test generation, ZIP analysis, TF-IDF retrieval and model metrics run on the backend. Use the local Docker setup for uploaded-code execution. Do not submit confidential code to the public demo.

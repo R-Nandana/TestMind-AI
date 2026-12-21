@@ -4,7 +4,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from collections import Counter
-import base64, io, zipfile, json
+import base64, io, zipfile, json, os
 from .analyzer import scan
 from .ml import train,predict
 from .retrieval import retrieve
@@ -12,6 +12,9 @@ from .testgen import plan,pytest_source
 from .runner import isolated,docker_available,trusted_local
 from .demo import DEMO,FIXED,DEMO_CASES
 from . import storage, llm
+
+def hosted():
+    return os.getenv("VERCEL") == "1" or os.getenv("TESTMIND_HOSTED") == "1"
 
 app=FastAPI(title="TestMind AI",version="1.0.0",description="Local-first Python software quality research prototype.")
 class Source(BaseModel):
@@ -40,16 +43,22 @@ def analysis(data:Source,record=True):
         report["counts"]={k:sum(f["severity"]==k for f in report["findings"]) for k in ("critical","high","medium","low")}
         report["pipeline"]=[{"name":"Static analysis","status":"complete"},{"name":"Defect-risk model","status":"complete" if report["syntax_ok"] else "skipped"},{"name":"Test candidate generation","status":"complete" if report["syntax_ok"] else "skipped"}]
         report["test_candidates"]=len(plan(report["functions"]))
-        if record:report["id"]=storage.save(report)
+        if record and not hosted():report["id"]=storage.save(report)
         return report
     except (ValueError,RecursionError) as e:raise HTTPException(400,str(e))
 
 @app.get("/api/health")
-def health():return {"status":"online","runner":"ready" if docker_available() else "Docker unavailable","model":"Random Forest","storage":"SQLite","mode":"Local research prototype","llm_configured":llm.configured()}
+def health():
+    cloud=hosted()
+    return {"status":"online","runner":"Built-in demo only" if cloud else ("ready" if docker_available() else "Docker unavailable"),"model":"Random Forest","storage":"Browser session" if cloud else "SQLite","mode":"Hosted research demo" if cloud else "Local research prototype","hosted":cloud,"llm_configured":not cloud and llm.configured()}
 @app.get("/api/demo")
 def demo():return {"source":DEMO,"fixed":FIXED,"cases":DEMO_CASES}
 @app.get("/api/demo-run")
 def demo_run():
+    if hosted():
+        # Only these fixed, reviewed demonstration fixtures run on the server.
+        from .harness import run as run_fixture
+        return {"before":run_fixture({"source":DEMO,"cases":DEMO_CASES},quiet=False),"after":run_fixture({"source":FIXED,"cases":DEMO_CASES},quiet=False),"mode":"Built-in trusted fixtures only; no user code executed."}
     return {"before":trusted_local(DEMO,DEMO_CASES),"after":trusted_local(FIXED,DEMO_CASES),"mode":"Built-in trusted fixtures only; no user code executed."}
 @app.post("/api/analyze")
 def analyze(data:Source):return analysis(data)
@@ -70,6 +79,7 @@ def generate(data:Source):
 def export_tests(data:Tests):return {"code":pytest_source([c.model_dump() for c in data.cases])}
 @app.post("/api/run")
 def run(data:Tests):
+    if hosted():raise HTTPException(503,"Hosted demo does not execute uploaded code. Run the GitHub project locally with Docker, or use the built-in test demo.")
     if len(json.dumps([c.model_dump() for c in data.cases]))>100000:raise HTTPException(400,"Test data exceeds size limit.")
     try:return isolated(data.source,[c.model_dump() for c in data.cases])
     except (RuntimeError,ValueError,TimeoutError) as e:raise HTTPException(503,str(e))
@@ -78,6 +88,7 @@ def retrieval(data:Query):
     try:
         result=retrieve(data.source,data.question,data.filename)
         if data.consent:
+            if hosted():raise HTTPException(503,"External LLM calls are disabled in this public demo; use local retrieval.")
             result["answer"]=llm.generate_answer(data.question,result["matches"])
             result["note"]="Optional LLM-generated answer; review the retrieved sources and verify suggestions."
         return result
@@ -85,9 +96,11 @@ def retrieval(data:Query):
 @app.get("/api/models")
 def models():return train()[2]
 @app.get("/api/history")
-def history():return storage.history()
+def history():return [] if hosted() else storage.history()
 @app.delete("/api/history")
-def clear():storage.clear();return {"deleted":True}
+def clear():
+    if hosted():raise HTTPException(403,"Hosted analysis history is stored only in your browser.")
+    storage.clear();return {"deleted":True}
 @app.post("/api/archive")
 def archive(data:Archive):
     try:

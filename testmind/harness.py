@@ -10,7 +10,7 @@ def line_inventory(co):
         if isinstance(c,types.CodeType):lines.update(line_inventory(c))
     return lines
 
-def run(payload):
+def run(payload,quiet=True):
     source=payload["source"];cases=payload["cases"]
     scope={"__name__":"testmind_target","__file__":"source.py"}
     start=time.perf_counter()
@@ -22,7 +22,7 @@ def run(payload):
     except Exception as e:return {"results":[],"error":f"{type(e).__name__}: {e}","coverage":None}
     executable=line_inventory(code)
     try:
-        with contextlib.redirect_stdout(Quiet()),contextlib.redirect_stderr(Quiet()):
+        with (contextlib.redirect_stdout(Quiet()) if quiet else contextlib.nullcontext()),(contextlib.redirect_stderr(Quiet()) if quiet else contextlib.nullcontext()):
             sys.settrace(trace)
             exec(code,scope)
             for c in cases:
