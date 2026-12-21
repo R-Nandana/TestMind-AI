@@ -1,0 +1,184 @@
+{
+  "dataset": "Synthetic paired examples (demonstration only)",
+  "samples": 240,
+  "training_rows": 192,
+  "test_rows": 48,
+  "training_groups": [
+    "booking",
+    "finance",
+    "health",
+    "inventory",
+    "media",
+    "research",
+    "retail",
+    "weather"
+  ],
+  "test_groups": [
+    "education",
+    "shipping"
+  ],
+  "models": {
+    "Dummy baseline": {
+      "accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "pr_auc": 0.5,
+      "confusion_matrix": [
+        [
+          24,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "group_cv_f1": 0.0
+    },
+    "Logistic Regression": {
+      "accuracy": 0.9583,
+      "precision": 1.0,
+      "recall": 0.9167,
+      "f1": 0.9565,
+      "roc_auc": 0.9896,
+      "pr_auc": 0.9833,
+      "confusion_matrix": [
+        [
+          24,
+          0
+        ],
+        [
+          2,
+          22
+        ]
+      ],
+      "group_cv_f1": 0.8745
+    },
+    "Random Forest": {
+      "accuracy": 0.9167,
+      "precision": 1.0,
+      "recall": 0.8333,
+      "f1": 0.9091,
+      "roc_auc": 0.9479,
+      "pr_auc": 0.9544,
+      "confusion_matrix": [
+        [
+          24,
+          0
+        ],
+        [
+          4,
+          20
+        ]
+      ],
+      "group_cv_f1": 0.8745
+    }
+  },
+  "active_model": "Random Forest",
+  "importance": [
+    {
+      "feature": "literal_identity",
+      "value": 0.0757
+    },
+    {
+      "feature": "bare_handlers",
+      "value": 0.0717
+    },
+    {
+      "feature": "unreachable",
+      "value": 0.0662
+    },
+    {
+      "feature": "unsafe_pickle",
+      "value": 0.0637
+    },
+    {
+      "feature": "zero_divisors",
+      "value": 0.0586
+    },
+    {
+      "feature": "broad_handlers",
+      "value": 0.0571
+    },
+    {
+      "feature": "dynamic_exec",
+      "value": 0.0546
+    },
+    {
+      "feature": "subscripts",
+      "value": 0.0519
+    },
+    {
+      "feature": "index_risk",
+      "value": 0.0519
+    },
+    {
+      "feature": "mutable_defaults",
+      "value": 0.0506
+    },
+    {
+      "feature": "hardcoded_credentials",
+      "value": 0.044
+    },
+    {
+      "feature": "divisions",
+      "value": 0.0413
+    },
+    {
+      "feature": "complexity",
+      "value": 0.0312
+    },
+    {
+      "feature": "unguarded_divisions",
+      "value": 0.0256
+    },
+    {
+      "feature": "calls",
+      "value": 0.0205
+    },
+    {
+      "feature": "lines",
+      "value": 0.0152
+    },
+    {
+      "feature": "returns",
+      "value": 0.0152
+    },
+    {
+      "feature": "exceptions",
+      "value": 0.0101
+    },
+    {
+      "feature": "conditionals",
+      "value": 0.0051
+    },
+    {
+      "feature": "arguments",
+      "value": 0.0051
+    },
+    {
+      "feature": "functions",
+      "value": 0.0
+    },
+    {
+      "feature": "classes",
+      "value": 0.0
+    },
+    {
+      "feature": "loops",
+      "value": 0.0
+    },
+    {
+      "feature": "max_nesting",
+      "value": 0.0
+    },
+    {
+      "feature": "complex_functions",
+      "value": 0.0
+    }
+  ],
+  "limitations": "Synthetic examples reuse defect templates across domains; metrics only demonstrate the workflow and are not real-world benchmark evidence. Scores are uncalibrated, not probabilities of actual bugs.",
+  "xgboost_available": false
+}

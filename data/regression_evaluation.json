@@ -1,0 +1,164 @@
+{
+  "before": {
+    "results": [
+      {
+        "name": "Average of values",
+        "function": "average",
+        "status": "passed",
+        "detail": "Expected 2; got 2.0",
+        "duration_ms": 0.025
+      },
+      {
+        "name": "Average of empty list",
+        "function": "average",
+        "status": "failed",
+        "detail": "ZeroDivisionError: division by zero",
+        "duration_ms": 0.015
+      },
+      {
+        "name": "First call of add_item",
+        "function": "add_item",
+        "status": "passed",
+        "detail": "Expected [1]; got [1]",
+        "duration_ms": 0.004
+      },
+      {
+        "name": "Independent call of add_item",
+        "function": "add_item",
+        "status": "failed",
+        "detail": "Expected [2]; got [1, 2]",
+        "duration_ms": 0.003
+      },
+      {
+        "name": "Normal division",
+        "function": "divide",
+        "status": "passed",
+        "detail": "Expected 4; got 4.0",
+        "duration_ms": 0.002
+      },
+      {
+        "name": "Division by zero",
+        "function": "divide",
+        "status": "failed",
+        "detail": "ZeroDivisionError: division by zero",
+        "duration_ms": 0.004
+      },
+      {
+        "name": "First item of list",
+        "function": "first_item",
+        "status": "passed",
+        "detail": "Expected 3; got 3",
+        "duration_ms": 0.002
+      },
+      {
+        "name": "First item of empty list",
+        "function": "first_item",
+        "status": "failed",
+        "detail": "IndexError: list index out of range",
+        "duration_ms": 0.003
+      }
+    ],
+    "error": null,
+    "coverage": {
+      "kind": "Bytecode-mapped executed source lines (approximate)",
+      "executed": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        10,
+        11,
+        14,
+        15
+      ],
+      "missing": [],
+      "percent": 100.0
+    },
+    "duration_ms": 2.252
+  },
+  "after": {
+    "results": [
+      {
+        "name": "Average of values",
+        "function": "average",
+        "status": "passed",
+        "detail": "Expected 2; got 2.0",
+        "duration_ms": 0.027
+      },
+      {
+        "name": "Average of empty list",
+        "function": "average",
+        "status": "passed",
+        "detail": "Expected 0; got 0",
+        "duration_ms": 0.026
+      },
+      {
+        "name": "First call of add_item",
+        "function": "add_item",
+        "status": "passed",
+        "detail": "Expected [1]; got [1]",
+        "duration_ms": 0.006
+      },
+      {
+        "name": "Independent call of add_item",
+        "function": "add_item",
+        "status": "passed",
+        "detail": "Expected [2]; got [2]",
+        "duration_ms": 0.002
+      },
+      {
+        "name": "Normal division",
+        "function": "divide",
+        "status": "passed",
+        "detail": "Expected 4; got 4.0",
+        "duration_ms": 0.003
+      },
+      {
+        "name": "Division by zero",
+        "function": "divide",
+        "status": "passed",
+        "detail": "Expected None; got None",
+        "duration_ms": 0.002
+      },
+      {
+        "name": "First item of list",
+        "function": "first_item",
+        "status": "passed",
+        "detail": "Expected 3; got 3",
+        "duration_ms": 0.002
+      },
+      {
+        "name": "First item of empty list",
+        "function": "first_item",
+        "status": "passed",
+        "detail": "Expected None; got None",
+        "duration_ms": 0.001
+      }
+    ],
+    "error": null,
+    "coverage": {
+      "kind": "Bytecode-mapped executed source lines (approximate)",
+      "executed": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15,
+        16,
+        17,
+        20,
+        21
+      ],
+      "missing": [],
+      "percent": 100.0
+    },
+    "duration_ms": 1.746
+  }
+}

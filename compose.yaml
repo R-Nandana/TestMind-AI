@@ -1,0 +1,11 @@
+services:
+  testmind:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      TESTMIND_DB: /app/data/history.sqlite3
+    volumes:
+      - testmind_data:/app/data
+volumes:
+  testmind_data:

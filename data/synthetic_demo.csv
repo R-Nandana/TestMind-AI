@@ -1,0 +1,1537 @@
+group,label,source,lines,functions,classes,conditionals,loops,calls,exceptions,max_nesting,complexity,returns,arguments,divisions,subscripts,mutable_defaults,bare_handlers,dynamic_exec,zero_divisors,literal_identity,unreachable,unguarded_divisions,hardcoded_credentials,broad_handlers,complex_functions,index_risk,unsafe_pickle
+inventory,1,"def inventory_0(x, data=[]):
+    data.append(x)
+    return data
+",3,1,0,0,0,1,0,0,1,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+inventory,0,"def inventory_0(x, data=None):
+    data = [] if data is None else data
+    data.append(x)
+    return data
+",4,1,0,1,0,1,0,0,2,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+inventory,1,"def inventory_1(x):
+    try:
+        return int(x)
+    except:
+        return 0
+",5,1,0,0,0,1,1,1,2,2,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+inventory,0,"def inventory_1(x):
+    try:
+        return int(x)
+    except (ValueError, TypeError):
+        return 0
+",5,1,0,0,0,1,1,1,2,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+inventory,1,"def inventory_2(x):
+    return eval(x)
+",2,1,0,0,0,1,0,0,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+inventory,0,"def inventory_2(x):
+    return int(x)
+",2,1,0,0,0,1,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+inventory,1,"def inventory_3(x):
+    return x / 0
+",2,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0,0
+inventory,0,"def inventory_3(x):
+    return x / 2
+",2,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+inventory,1,"def inventory_4(x):
+    return x is 42
+",2,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+inventory,0,"def inventory_4(x):
+    return x == 42
+",2,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+inventory,1,"def inventory_5(x):
+    return x
+    print(x)
+",3,1,0,0,0,1,0,0,1,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0
+inventory,0,"def inventory_5(x):
+    print(x)
+    return x
+",3,1,0,0,0,1,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+inventory,1,"def inventory_6(x):
+    return 100 / x
+",2,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0
+inventory,0,"def inventory_6(x):
+    if x == 0:
+        return None
+    return 100 / x
+",4,1,0,1,0,0,0,1,2,2,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0
+inventory,1,"def inventory_7(x):
+    api_key = 'example-not-real'
+    return x
+",3,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0
+inventory,0,"def inventory_7(x):
+    return x
+",2,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+inventory,1,"def inventory_8(x):
+    try:
+        return float(x)
+    except Exception:
+        return None
+",5,1,0,0,0,1,1,1,2,2,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0
+inventory,0,"def inventory_8(x):
+    try:
+        return float(x)
+    except (ValueError, TypeError):
+        return None
+",5,1,0,0,0,1,1,1,2,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+inventory,1,"def inventory_9(x):
+    return x[4]
+",2,1,0,0,0,0,0,0,1,1,1,0,1,0,0,0,0,0,0,0,0,0,0,1,0
+inventory,0,"def inventory_9(x):
+    return x[4] if len(x) > 4 else None
+",2,1,0,1,0,1,0,0,2,1,1,0,1,0,0,0,0,0,0,0,0,0,0,1,0
+inventory,1,"import pickle
+def inventory_10(x):
+    return pickle.loads(x)
+",3,1,0,0,0,1,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+inventory,0,"import json
+def inventory_10(x):
+    return json.loads(x)
+",3,1,0,0,0,1,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+inventory,1,"def inventory_11(x):
+    return x + 1
+
+",2,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+inventory,0,"def inventory_11(x):
+    return x - 1
+
+",2,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+finance,1,"def finance_0(x, data=[]):
+    data.append(x)
+    return data
+
+def helper(value):
+    return str(value)
+",5,2,0,0,0,2,0,0,1,2,3,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+finance,0,"def finance_0(x, data=None):
+    data = [] if data is None else data
+    data.append(x)
+    return data
+
+def helper(value):
+    return str(value)
+",6,2,0,1,0,2,0,0,2,2,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+finance,1,"def finance_1(x):
+    try:
+        return int(x)
+    except:
+        return 0
+
+def helper(value):
+    return str(value)
+",7,2,0,0,0,2,1,1,2,3,2,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+finance,0,"def finance_1(x):
+    try:
+        return int(x)
+    except (ValueError, TypeError):
+        return 0
+
+def helper(value):
+    return str(value)
+",7,2,0,0,0,2,1,1,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+finance,1,"def finance_2(x):
+    return eval(x)
+
+def helper(value):
+    return str(value)
+",4,2,0,0,0,2,0,0,1,2,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+finance,0,"def finance_2(x):
+    return int(x)
+
+def helper(value):
+    return str(value)
+",4,2,0,0,0,2,0,0,1,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+finance,1,"def finance_3(x):
+    return x / 0
+
+def helper(value):
+    return str(value)
+",4,2,0,0,0,1,0,0,1,2,2,1,0,0,0,0,1,0,0,0,0,0,0,0,0
+finance,0,"def finance_3(x):
+    return x / 2
+
+def helper(value):
+    return str(value)
+",4,2,0,0,0,1,0,0,1,2,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+finance,1,"def finance_4(x):
+    return x is 42
+
+def helper(value):
+    return str(value)
+",4,2,0,0,0,1,0,0,1,2,2,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+finance,0,"def finance_4(x):
+    return x == 42
+
+def helper(value):
+    return str(value)
+",4,2,0,0,0,1,0,0,1,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+finance,1,"def finance_5(x):
+    return x
+    print(x)
+
+def helper(value):
+    return str(value)
+",5,2,0,0,0,2,0,0,1,2,2,0,0,0,0,0,0,0,1,0,0,0,0,0,0
+finance,0,"def finance_5(x):
+    print(x)
+    return x
+
+def helper(value):
+    return str(value)
+",5,2,0,0,0,2,0,0,1,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+finance,1,"def finance_6(x):
+    return 100 / x
+
+def helper(value):
+    return str(value)
+",4,2,0,0,0,1,0,0,1,2,2,1,0,0,0,0,0,0,0,1,0,0,0,0,0
+finance,0,"def finance_6(x):
+    if x == 0:
+        return None
+    return 100 / x
+
+def helper(value):
+    return str(value)
+",6,2,0,1,0,1,0,1,2,3,2,1,0,0,0,0,0,0,0,1,0,0,0,0,0
+finance,1,"def finance_7(x):
+    api_key = 'example-not-real'
+    return x
+
+def helper(value):
+    return str(value)
+",5,2,0,0,0,1,0,0,1,2,2,0,0,0,0,0,0,0,0,0,1,0,0,0,0
+finance,0,"def finance_7(x):
+    return x
+
+def helper(value):
+    return str(value)
+",4,2,0,0,0,1,0,0,1,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+finance,1,"def finance_8(x):
+    try:
+        return float(x)
+    except Exception:
+        return None
+
+def helper(value):
+    return str(value)
+",7,2,0,0,0,2,1,1,2,3,2,0,0,0,0,0,0,0,0,0,0,1,0,0,0
+finance,0,"def finance_8(x):
+    try:
+        return float(x)
+    except (ValueError, TypeError):
+        return None
+
+def helper(value):
+    return str(value)
+",7,2,0,0,0,2,1,1,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+finance,1,"def finance_9(x):
+    return x[4]
+
+def helper(value):
+    return str(value)
+",4,2,0,0,0,1,0,0,1,2,2,0,1,0,0,0,0,0,0,0,0,0,0,1,0
+finance,0,"def finance_9(x):
+    return x[4] if len(x) > 4 else None
+
+def helper(value):
+    return str(value)
+",4,2,0,1,0,2,0,0,2,2,2,0,1,0,0,0,0,0,0,0,0,0,0,1,0
+finance,1,"import pickle
+def finance_10(x):
+    return pickle.loads(x)
+
+def helper(value):
+    return str(value)
+",5,2,0,0,0,2,0,0,1,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+finance,0,"import json
+def finance_10(x):
+    return json.loads(x)
+
+def helper(value):
+    return str(value)
+",5,2,0,0,0,2,0,0,1,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+finance,1,"def finance_11(x):
+    return x + 1
+
+
+def helper(value):
+    return str(value)
+",4,2,0,0,0,1,0,0,1,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+finance,0,"def finance_11(x):
+    return x - 1
+
+
+def helper(value):
+    return str(value)
+",4,2,0,0,0,1,0,0,1,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+education,1,"def education_0(x, data=[]):
+    data.append(x)
+    return data
+
+def helper(value):
+    if value:
+        return True
+    return False
+",7,2,0,1,0,1,0,1,2,3,3,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+education,0,"def education_0(x, data=None):
+    data = [] if data is None else data
+    data.append(x)
+    return data
+
+def helper(value):
+    if value:
+        return True
+    return False
+",8,2,0,2,0,1,0,1,3,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+education,1,"def education_1(x):
+    try:
+        return int(x)
+    except:
+        return 0
+
+def helper(value):
+    if value:
+        return True
+    return False
+",9,2,0,1,0,1,1,1,3,4,2,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+education,0,"def education_1(x):
+    try:
+        return int(x)
+    except (ValueError, TypeError):
+        return 0
+
+def helper(value):
+    if value:
+        return True
+    return False
+",9,2,0,1,0,1,1,1,3,4,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+education,1,"def education_2(x):
+    return eval(x)
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,1,0,1,0,1,2,3,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+education,0,"def education_2(x):
+    return int(x)
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,1,0,1,0,1,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+education,1,"def education_3(x):
+    return x / 0
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,1,0,0,0,1,2,3,2,1,0,0,0,0,1,0,0,0,0,0,0,0,0
+education,0,"def education_3(x):
+    return x / 2
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,1,0,0,0,1,2,3,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+education,1,"def education_4(x):
+    return x is 42
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,1,0,0,0,1,2,3,2,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+education,0,"def education_4(x):
+    return x == 42
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,1,0,0,0,1,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+education,1,"def education_5(x):
+    return x
+    print(x)
+
+def helper(value):
+    if value:
+        return True
+    return False
+",7,2,0,1,0,1,0,1,2,3,2,0,0,0,0,0,0,0,1,0,0,0,0,0,0
+education,0,"def education_5(x):
+    print(x)
+    return x
+
+def helper(value):
+    if value:
+        return True
+    return False
+",7,2,0,1,0,1,0,1,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+education,1,"def education_6(x):
+    return 100 / x
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,1,0,0,0,1,2,3,2,1,0,0,0,0,0,0,0,1,0,0,0,0,0
+education,0,"def education_6(x):
+    if x == 0:
+        return None
+    return 100 / x
+
+def helper(value):
+    if value:
+        return True
+    return False
+",8,2,0,2,0,0,0,1,3,4,2,1,0,0,0,0,0,0,0,1,0,0,0,0,0
+education,1,"def education_7(x):
+    api_key = 'example-not-real'
+    return x
+
+def helper(value):
+    if value:
+        return True
+    return False
+",7,2,0,1,0,0,0,1,2,3,2,0,0,0,0,0,0,0,0,0,1,0,0,0,0
+education,0,"def education_7(x):
+    return x
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,1,0,0,0,1,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+education,1,"def education_8(x):
+    try:
+        return float(x)
+    except Exception:
+        return None
+
+def helper(value):
+    if value:
+        return True
+    return False
+",9,2,0,1,0,1,1,1,3,4,2,0,0,0,0,0,0,0,0,0,0,1,0,0,0
+education,0,"def education_8(x):
+    try:
+        return float(x)
+    except (ValueError, TypeError):
+        return None
+
+def helper(value):
+    if value:
+        return True
+    return False
+",9,2,0,1,0,1,1,1,3,4,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+education,1,"def education_9(x):
+    return x[4]
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,1,0,0,0,1,2,3,2,0,1,0,0,0,0,0,0,0,0,0,0,1,0
+education,0,"def education_9(x):
+    return x[4] if len(x) > 4 else None
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,2,0,1,0,1,3,3,2,0,1,0,0,0,0,0,0,0,0,0,0,1,0
+education,1,"import pickle
+def education_10(x):
+    return pickle.loads(x)
+
+def helper(value):
+    if value:
+        return True
+    return False
+",7,2,0,1,0,1,0,1,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+education,0,"import json
+def education_10(x):
+    return json.loads(x)
+
+def helper(value):
+    if value:
+        return True
+    return False
+",7,2,0,1,0,1,0,1,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+education,1,"def education_11(x):
+    return x + 1
+
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,1,0,0,0,1,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+education,0,"def education_11(x):
+    return x - 1
+
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,1,0,0,0,1,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+health,1,"def health_0(x, data=[]):
+    data.append(x)
+    return data
+",3,1,0,0,0,1,0,0,1,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+health,0,"def health_0(x, data=None):
+    data = [] if data is None else data
+    data.append(x)
+    return data
+",4,1,0,1,0,1,0,0,2,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+health,1,"def health_1(x):
+    try:
+        return int(x)
+    except:
+        return 0
+",5,1,0,0,0,1,1,1,2,2,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+health,0,"def health_1(x):
+    try:
+        return int(x)
+    except (ValueError, TypeError):
+        return 0
+",5,1,0,0,0,1,1,1,2,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+health,1,"def health_2(x):
+    return eval(x)
+",2,1,0,0,0,1,0,0,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+health,0,"def health_2(x):
+    return int(x)
+",2,1,0,0,0,1,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+health,1,"def health_3(x):
+    return x / 0
+",2,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0,0
+health,0,"def health_3(x):
+    return x / 2
+",2,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+health,1,"def health_4(x):
+    return x is 42
+",2,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+health,0,"def health_4(x):
+    return x == 42
+",2,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+health,1,"def health_5(x):
+    return x
+    print(x)
+",3,1,0,0,0,1,0,0,1,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0
+health,0,"def health_5(x):
+    print(x)
+    return x
+",3,1,0,0,0,1,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+health,1,"def health_6(x):
+    return 100 / x
+",2,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0
+health,0,"def health_6(x):
+    if x == 0:
+        return None
+    return 100 / x
+",4,1,0,1,0,0,0,1,2,2,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0
+health,1,"def health_7(x):
+    api_key = 'example-not-real'
+    return x
+",3,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0
+health,0,"def health_7(x):
+    return x
+",2,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+health,1,"def health_8(x):
+    try:
+        return float(x)
+    except Exception:
+        return None
+",5,1,0,0,0,1,1,1,2,2,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0
+health,0,"def health_8(x):
+    try:
+        return float(x)
+    except (ValueError, TypeError):
+        return None
+",5,1,0,0,0,1,1,1,2,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+health,1,"def health_9(x):
+    return x[4]
+",2,1,0,0,0,0,0,0,1,1,1,0,1,0,0,0,0,0,0,0,0,0,0,1,0
+health,0,"def health_9(x):
+    return x[4] if len(x) > 4 else None
+",2,1,0,1,0,1,0,0,2,1,1,0,1,0,0,0,0,0,0,0,0,0,0,1,0
+health,1,"import pickle
+def health_10(x):
+    return pickle.loads(x)
+",3,1,0,0,0,1,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+health,0,"import json
+def health_10(x):
+    return json.loads(x)
+",3,1,0,0,0,1,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+health,1,"def health_11(x):
+    return x + 1
+
+",2,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+health,0,"def health_11(x):
+    return x - 1
+
+",2,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+weather,1,"def weather_0(x, data=[]):
+    data.append(x)
+    return data
+
+def helper(value):
+    return str(value)
+",5,2,0,0,0,2,0,0,1,2,3,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+weather,0,"def weather_0(x, data=None):
+    data = [] if data is None else data
+    data.append(x)
+    return data
+
+def helper(value):
+    return str(value)
+",6,2,0,1,0,2,0,0,2,2,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+weather,1,"def weather_1(x):
+    try:
+        return int(x)
+    except:
+        return 0
+
+def helper(value):
+    return str(value)
+",7,2,0,0,0,2,1,1,2,3,2,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+weather,0,"def weather_1(x):
+    try:
+        return int(x)
+    except (ValueError, TypeError):
+        return 0
+
+def helper(value):
+    return str(value)
+",7,2,0,0,0,2,1,1,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+weather,1,"def weather_2(x):
+    return eval(x)
+
+def helper(value):
+    return str(value)
+",4,2,0,0,0,2,0,0,1,2,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+weather,0,"def weather_2(x):
+    return int(x)
+
+def helper(value):
+    return str(value)
+",4,2,0,0,0,2,0,0,1,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+weather,1,"def weather_3(x):
+    return x / 0
+
+def helper(value):
+    return str(value)
+",4,2,0,0,0,1,0,0,1,2,2,1,0,0,0,0,1,0,0,0,0,0,0,0,0
+weather,0,"def weather_3(x):
+    return x / 2
+
+def helper(value):
+    return str(value)
+",4,2,0,0,0,1,0,0,1,2,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+weather,1,"def weather_4(x):
+    return x is 42
+
+def helper(value):
+    return str(value)
+",4,2,0,0,0,1,0,0,1,2,2,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+weather,0,"def weather_4(x):
+    return x == 42
+
+def helper(value):
+    return str(value)
+",4,2,0,0,0,1,0,0,1,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+weather,1,"def weather_5(x):
+    return x
+    print(x)
+
+def helper(value):
+    return str(value)
+",5,2,0,0,0,2,0,0,1,2,2,0,0,0,0,0,0,0,1,0,0,0,0,0,0
+weather,0,"def weather_5(x):
+    print(x)
+    return x
+
+def helper(value):
+    return str(value)
+",5,2,0,0,0,2,0,0,1,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+weather,1,"def weather_6(x):
+    return 100 / x
+
+def helper(value):
+    return str(value)
+",4,2,0,0,0,1,0,0,1,2,2,1,0,0,0,0,0,0,0,1,0,0,0,0,0
+weather,0,"def weather_6(x):
+    if x == 0:
+        return None
+    return 100 / x
+
+def helper(value):
+    return str(value)
+",6,2,0,1,0,1,0,1,2,3,2,1,0,0,0,0,0,0,0,1,0,0,0,0,0
+weather,1,"def weather_7(x):
+    api_key = 'example-not-real'
+    return x
+
+def helper(value):
+    return str(value)
+",5,2,0,0,0,1,0,0,1,2,2,0,0,0,0,0,0,0,0,0,1,0,0,0,0
+weather,0,"def weather_7(x):
+    return x
+
+def helper(value):
+    return str(value)
+",4,2,0,0,0,1,0,0,1,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+weather,1,"def weather_8(x):
+    try:
+        return float(x)
+    except Exception:
+        return None
+
+def helper(value):
+    return str(value)
+",7,2,0,0,0,2,1,1,2,3,2,0,0,0,0,0,0,0,0,0,0,1,0,0,0
+weather,0,"def weather_8(x):
+    try:
+        return float(x)
+    except (ValueError, TypeError):
+        return None
+
+def helper(value):
+    return str(value)
+",7,2,0,0,0,2,1,1,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+weather,1,"def weather_9(x):
+    return x[4]
+
+def helper(value):
+    return str(value)
+",4,2,0,0,0,1,0,0,1,2,2,0,1,0,0,0,0,0,0,0,0,0,0,1,0
+weather,0,"def weather_9(x):
+    return x[4] if len(x) > 4 else None
+
+def helper(value):
+    return str(value)
+",4,2,0,1,0,2,0,0,2,2,2,0,1,0,0,0,0,0,0,0,0,0,0,1,0
+weather,1,"import pickle
+def weather_10(x):
+    return pickle.loads(x)
+
+def helper(value):
+    return str(value)
+",5,2,0,0,0,2,0,0,1,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+weather,0,"import json
+def weather_10(x):
+    return json.loads(x)
+
+def helper(value):
+    return str(value)
+",5,2,0,0,0,2,0,0,1,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+weather,1,"def weather_11(x):
+    return x + 1
+
+
+def helper(value):
+    return str(value)
+",4,2,0,0,0,1,0,0,1,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+weather,0,"def weather_11(x):
+    return x - 1
+
+
+def helper(value):
+    return str(value)
+",4,2,0,0,0,1,0,0,1,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+shipping,1,"def shipping_0(x, data=[]):
+    data.append(x)
+    return data
+
+def helper(value):
+    if value:
+        return True
+    return False
+",7,2,0,1,0,1,0,1,2,3,3,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+shipping,0,"def shipping_0(x, data=None):
+    data = [] if data is None else data
+    data.append(x)
+    return data
+
+def helper(value):
+    if value:
+        return True
+    return False
+",8,2,0,2,0,1,0,1,3,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+shipping,1,"def shipping_1(x):
+    try:
+        return int(x)
+    except:
+        return 0
+
+def helper(value):
+    if value:
+        return True
+    return False
+",9,2,0,1,0,1,1,1,3,4,2,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+shipping,0,"def shipping_1(x):
+    try:
+        return int(x)
+    except (ValueError, TypeError):
+        return 0
+
+def helper(value):
+    if value:
+        return True
+    return False
+",9,2,0,1,0,1,1,1,3,4,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+shipping,1,"def shipping_2(x):
+    return eval(x)
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,1,0,1,0,1,2,3,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+shipping,0,"def shipping_2(x):
+    return int(x)
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,1,0,1,0,1,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+shipping,1,"def shipping_3(x):
+    return x / 0
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,1,0,0,0,1,2,3,2,1,0,0,0,0,1,0,0,0,0,0,0,0,0
+shipping,0,"def shipping_3(x):
+    return x / 2
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,1,0,0,0,1,2,3,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+shipping,1,"def shipping_4(x):
+    return x is 42
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,1,0,0,0,1,2,3,2,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+shipping,0,"def shipping_4(x):
+    return x == 42
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,1,0,0,0,1,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+shipping,1,"def shipping_5(x):
+    return x
+    print(x)
+
+def helper(value):
+    if value:
+        return True
+    return False
+",7,2,0,1,0,1,0,1,2,3,2,0,0,0,0,0,0,0,1,0,0,0,0,0,0
+shipping,0,"def shipping_5(x):
+    print(x)
+    return x
+
+def helper(value):
+    if value:
+        return True
+    return False
+",7,2,0,1,0,1,0,1,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+shipping,1,"def shipping_6(x):
+    return 100 / x
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,1,0,0,0,1,2,3,2,1,0,0,0,0,0,0,0,1,0,0,0,0,0
+shipping,0,"def shipping_6(x):
+    if x == 0:
+        return None
+    return 100 / x
+
+def helper(value):
+    if value:
+        return True
+    return False
+",8,2,0,2,0,0,0,1,3,4,2,1,0,0,0,0,0,0,0,1,0,0,0,0,0
+shipping,1,"def shipping_7(x):
+    api_key = 'example-not-real'
+    return x
+
+def helper(value):
+    if value:
+        return True
+    return False
+",7,2,0,1,0,0,0,1,2,3,2,0,0,0,0,0,0,0,0,0,1,0,0,0,0
+shipping,0,"def shipping_7(x):
+    return x
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,1,0,0,0,1,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+shipping,1,"def shipping_8(x):
+    try:
+        return float(x)
+    except Exception:
+        return None
+
+def helper(value):
+    if value:
+        return True
+    return False
+",9,2,0,1,0,1,1,1,3,4,2,0,0,0,0,0,0,0,0,0,0,1,0,0,0
+shipping,0,"def shipping_8(x):
+    try:
+        return float(x)
+    except (ValueError, TypeError):
+        return None
+
+def helper(value):
+    if value:
+        return True
+    return False
+",9,2,0,1,0,1,1,1,3,4,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+shipping,1,"def shipping_9(x):
+    return x[4]
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,1,0,0,0,1,2,3,2,0,1,0,0,0,0,0,0,0,0,0,0,1,0
+shipping,0,"def shipping_9(x):
+    return x[4] if len(x) > 4 else None
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,2,0,1,0,1,3,3,2,0,1,0,0,0,0,0,0,0,0,0,0,1,0
+shipping,1,"import pickle
+def shipping_10(x):
+    return pickle.loads(x)
+
+def helper(value):
+    if value:
+        return True
+    return False
+",7,2,0,1,0,1,0,1,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+shipping,0,"import json
+def shipping_10(x):
+    return json.loads(x)
+
+def helper(value):
+    if value:
+        return True
+    return False
+",7,2,0,1,0,1,0,1,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+shipping,1,"def shipping_11(x):
+    return x + 1
+
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,1,0,0,0,1,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+shipping,0,"def shipping_11(x):
+    return x - 1
+
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,1,0,0,0,1,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+retail,1,"def retail_0(x, data=[]):
+    data.append(x)
+    return data
+",3,1,0,0,0,1,0,0,1,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+retail,0,"def retail_0(x, data=None):
+    data = [] if data is None else data
+    data.append(x)
+    return data
+",4,1,0,1,0,1,0,0,2,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+retail,1,"def retail_1(x):
+    try:
+        return int(x)
+    except:
+        return 0
+",5,1,0,0,0,1,1,1,2,2,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+retail,0,"def retail_1(x):
+    try:
+        return int(x)
+    except (ValueError, TypeError):
+        return 0
+",5,1,0,0,0,1,1,1,2,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+retail,1,"def retail_2(x):
+    return eval(x)
+",2,1,0,0,0,1,0,0,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+retail,0,"def retail_2(x):
+    return int(x)
+",2,1,0,0,0,1,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+retail,1,"def retail_3(x):
+    return x / 0
+",2,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0,0
+retail,0,"def retail_3(x):
+    return x / 2
+",2,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+retail,1,"def retail_4(x):
+    return x is 42
+",2,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+retail,0,"def retail_4(x):
+    return x == 42
+",2,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+retail,1,"def retail_5(x):
+    return x
+    print(x)
+",3,1,0,0,0,1,0,0,1,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0
+retail,0,"def retail_5(x):
+    print(x)
+    return x
+",3,1,0,0,0,1,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+retail,1,"def retail_6(x):
+    return 100 / x
+",2,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0
+retail,0,"def retail_6(x):
+    if x == 0:
+        return None
+    return 100 / x
+",4,1,0,1,0,0,0,1,2,2,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0
+retail,1,"def retail_7(x):
+    api_key = 'example-not-real'
+    return x
+",3,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0
+retail,0,"def retail_7(x):
+    return x
+",2,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+retail,1,"def retail_8(x):
+    try:
+        return float(x)
+    except Exception:
+        return None
+",5,1,0,0,0,1,1,1,2,2,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0
+retail,0,"def retail_8(x):
+    try:
+        return float(x)
+    except (ValueError, TypeError):
+        return None
+",5,1,0,0,0,1,1,1,2,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+retail,1,"def retail_9(x):
+    return x[4]
+",2,1,0,0,0,0,0,0,1,1,1,0,1,0,0,0,0,0,0,0,0,0,0,1,0
+retail,0,"def retail_9(x):
+    return x[4] if len(x) > 4 else None
+",2,1,0,1,0,1,0,0,2,1,1,0,1,0,0,0,0,0,0,0,0,0,0,1,0
+retail,1,"import pickle
+def retail_10(x):
+    return pickle.loads(x)
+",3,1,0,0,0,1,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+retail,0,"import json
+def retail_10(x):
+    return json.loads(x)
+",3,1,0,0,0,1,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+retail,1,"def retail_11(x):
+    return x + 1
+
+",2,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+retail,0,"def retail_11(x):
+    return x - 1
+
+",2,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+research,1,"def research_0(x, data=[]):
+    data.append(x)
+    return data
+
+def helper(value):
+    return str(value)
+",5,2,0,0,0,2,0,0,1,2,3,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+research,0,"def research_0(x, data=None):
+    data = [] if data is None else data
+    data.append(x)
+    return data
+
+def helper(value):
+    return str(value)
+",6,2,0,1,0,2,0,0,2,2,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+research,1,"def research_1(x):
+    try:
+        return int(x)
+    except:
+        return 0
+
+def helper(value):
+    return str(value)
+",7,2,0,0,0,2,1,1,2,3,2,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+research,0,"def research_1(x):
+    try:
+        return int(x)
+    except (ValueError, TypeError):
+        return 0
+
+def helper(value):
+    return str(value)
+",7,2,0,0,0,2,1,1,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+research,1,"def research_2(x):
+    return eval(x)
+
+def helper(value):
+    return str(value)
+",4,2,0,0,0,2,0,0,1,2,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+research,0,"def research_2(x):
+    return int(x)
+
+def helper(value):
+    return str(value)
+",4,2,0,0,0,2,0,0,1,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+research,1,"def research_3(x):
+    return x / 0
+
+def helper(value):
+    return str(value)
+",4,2,0,0,0,1,0,0,1,2,2,1,0,0,0,0,1,0,0,0,0,0,0,0,0
+research,0,"def research_3(x):
+    return x / 2
+
+def helper(value):
+    return str(value)
+",4,2,0,0,0,1,0,0,1,2,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+research,1,"def research_4(x):
+    return x is 42
+
+def helper(value):
+    return str(value)
+",4,2,0,0,0,1,0,0,1,2,2,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+research,0,"def research_4(x):
+    return x == 42
+
+def helper(value):
+    return str(value)
+",4,2,0,0,0,1,0,0,1,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+research,1,"def research_5(x):
+    return x
+    print(x)
+
+def helper(value):
+    return str(value)
+",5,2,0,0,0,2,0,0,1,2,2,0,0,0,0,0,0,0,1,0,0,0,0,0,0
+research,0,"def research_5(x):
+    print(x)
+    return x
+
+def helper(value):
+    return str(value)
+",5,2,0,0,0,2,0,0,1,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+research,1,"def research_6(x):
+    return 100 / x
+
+def helper(value):
+    return str(value)
+",4,2,0,0,0,1,0,0,1,2,2,1,0,0,0,0,0,0,0,1,0,0,0,0,0
+research,0,"def research_6(x):
+    if x == 0:
+        return None
+    return 100 / x
+
+def helper(value):
+    return str(value)
+",6,2,0,1,0,1,0,1,2,3,2,1,0,0,0,0,0,0,0,1,0,0,0,0,0
+research,1,"def research_7(x):
+    api_key = 'example-not-real'
+    return x
+
+def helper(value):
+    return str(value)
+",5,2,0,0,0,1,0,0,1,2,2,0,0,0,0,0,0,0,0,0,1,0,0,0,0
+research,0,"def research_7(x):
+    return x
+
+def helper(value):
+    return str(value)
+",4,2,0,0,0,1,0,0,1,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+research,1,"def research_8(x):
+    try:
+        return float(x)
+    except Exception:
+        return None
+
+def helper(value):
+    return str(value)
+",7,2,0,0,0,2,1,1,2,3,2,0,0,0,0,0,0,0,0,0,0,1,0,0,0
+research,0,"def research_8(x):
+    try:
+        return float(x)
+    except (ValueError, TypeError):
+        return None
+
+def helper(value):
+    return str(value)
+",7,2,0,0,0,2,1,1,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+research,1,"def research_9(x):
+    return x[4]
+
+def helper(value):
+    return str(value)
+",4,2,0,0,0,1,0,0,1,2,2,0,1,0,0,0,0,0,0,0,0,0,0,1,0
+research,0,"def research_9(x):
+    return x[4] if len(x) > 4 else None
+
+def helper(value):
+    return str(value)
+",4,2,0,1,0,2,0,0,2,2,2,0,1,0,0,0,0,0,0,0,0,0,0,1,0
+research,1,"import pickle
+def research_10(x):
+    return pickle.loads(x)
+
+def helper(value):
+    return str(value)
+",5,2,0,0,0,2,0,0,1,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+research,0,"import json
+def research_10(x):
+    return json.loads(x)
+
+def helper(value):
+    return str(value)
+",5,2,0,0,0,2,0,0,1,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+research,1,"def research_11(x):
+    return x + 1
+
+
+def helper(value):
+    return str(value)
+",4,2,0,0,0,1,0,0,1,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+research,0,"def research_11(x):
+    return x - 1
+
+
+def helper(value):
+    return str(value)
+",4,2,0,0,0,1,0,0,1,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media,1,"def media_0(x, data=[]):
+    data.append(x)
+    return data
+
+def helper(value):
+    if value:
+        return True
+    return False
+",7,2,0,1,0,1,0,1,2,3,3,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+media,0,"def media_0(x, data=None):
+    data = [] if data is None else data
+    data.append(x)
+    return data
+
+def helper(value):
+    if value:
+        return True
+    return False
+",8,2,0,2,0,1,0,1,3,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media,1,"def media_1(x):
+    try:
+        return int(x)
+    except:
+        return 0
+
+def helper(value):
+    if value:
+        return True
+    return False
+",9,2,0,1,0,1,1,1,3,4,2,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+media,0,"def media_1(x):
+    try:
+        return int(x)
+    except (ValueError, TypeError):
+        return 0
+
+def helper(value):
+    if value:
+        return True
+    return False
+",9,2,0,1,0,1,1,1,3,4,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media,1,"def media_2(x):
+    return eval(x)
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,1,0,1,0,1,2,3,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+media,0,"def media_2(x):
+    return int(x)
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,1,0,1,0,1,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media,1,"def media_3(x):
+    return x / 0
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,1,0,0,0,1,2,3,2,1,0,0,0,0,1,0,0,0,0,0,0,0,0
+media,0,"def media_3(x):
+    return x / 2
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,1,0,0,0,1,2,3,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+media,1,"def media_4(x):
+    return x is 42
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,1,0,0,0,1,2,3,2,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+media,0,"def media_4(x):
+    return x == 42
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,1,0,0,0,1,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media,1,"def media_5(x):
+    return x
+    print(x)
+
+def helper(value):
+    if value:
+        return True
+    return False
+",7,2,0,1,0,1,0,1,2,3,2,0,0,0,0,0,0,0,1,0,0,0,0,0,0
+media,0,"def media_5(x):
+    print(x)
+    return x
+
+def helper(value):
+    if value:
+        return True
+    return False
+",7,2,0,1,0,1,0,1,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media,1,"def media_6(x):
+    return 100 / x
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,1,0,0,0,1,2,3,2,1,0,0,0,0,0,0,0,1,0,0,0,0,0
+media,0,"def media_6(x):
+    if x == 0:
+        return None
+    return 100 / x
+
+def helper(value):
+    if value:
+        return True
+    return False
+",8,2,0,2,0,0,0,1,3,4,2,1,0,0,0,0,0,0,0,1,0,0,0,0,0
+media,1,"def media_7(x):
+    api_key = 'example-not-real'
+    return x
+
+def helper(value):
+    if value:
+        return True
+    return False
+",7,2,0,1,0,0,0,1,2,3,2,0,0,0,0,0,0,0,0,0,1,0,0,0,0
+media,0,"def media_7(x):
+    return x
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,1,0,0,0,1,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media,1,"def media_8(x):
+    try:
+        return float(x)
+    except Exception:
+        return None
+
+def helper(value):
+    if value:
+        return True
+    return False
+",9,2,0,1,0,1,1,1,3,4,2,0,0,0,0,0,0,0,0,0,0,1,0,0,0
+media,0,"def media_8(x):
+    try:
+        return float(x)
+    except (ValueError, TypeError):
+        return None
+
+def helper(value):
+    if value:
+        return True
+    return False
+",9,2,0,1,0,1,1,1,3,4,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media,1,"def media_9(x):
+    return x[4]
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,1,0,0,0,1,2,3,2,0,1,0,0,0,0,0,0,0,0,0,0,1,0
+media,0,"def media_9(x):
+    return x[4] if len(x) > 4 else None
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,2,0,1,0,1,3,3,2,0,1,0,0,0,0,0,0,0,0,0,0,1,0
+media,1,"import pickle
+def media_10(x):
+    return pickle.loads(x)
+
+def helper(value):
+    if value:
+        return True
+    return False
+",7,2,0,1,0,1,0,1,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+media,0,"import json
+def media_10(x):
+    return json.loads(x)
+
+def helper(value):
+    if value:
+        return True
+    return False
+",7,2,0,1,0,1,0,1,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media,1,"def media_11(x):
+    return x + 1
+
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,1,0,0,0,1,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+media,0,"def media_11(x):
+    return x - 1
+
+
+def helper(value):
+    if value:
+        return True
+    return False
+",6,2,0,1,0,0,0,1,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+booking,1,"def booking_0(x, data=[]):
+    data.append(x)
+    return data
+",3,1,0,0,0,1,0,0,1,1,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+booking,0,"def booking_0(x, data=None):
+    data = [] if data is None else data
+    data.append(x)
+    return data
+",4,1,0,1,0,1,0,0,2,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+booking,1,"def booking_1(x):
+    try:
+        return int(x)
+    except:
+        return 0
+",5,1,0,0,0,1,1,1,2,2,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+booking,0,"def booking_1(x):
+    try:
+        return int(x)
+    except (ValueError, TypeError):
+        return 0
+",5,1,0,0,0,1,1,1,2,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+booking,1,"def booking_2(x):
+    return eval(x)
+",2,1,0,0,0,1,0,0,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+booking,0,"def booking_2(x):
+    return int(x)
+",2,1,0,0,0,1,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+booking,1,"def booking_3(x):
+    return x / 0
+",2,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0,0
+booking,0,"def booking_3(x):
+    return x / 2
+",2,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+booking,1,"def booking_4(x):
+    return x is 42
+",2,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+booking,0,"def booking_4(x):
+    return x == 42
+",2,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+booking,1,"def booking_5(x):
+    return x
+    print(x)
+",3,1,0,0,0,1,0,0,1,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0
+booking,0,"def booking_5(x):
+    print(x)
+    return x
+",3,1,0,0,0,1,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+booking,1,"def booking_6(x):
+    return 100 / x
+",2,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0
+booking,0,"def booking_6(x):
+    if x == 0:
+        return None
+    return 100 / x
+",4,1,0,1,0,0,0,1,2,2,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0
+booking,1,"def booking_7(x):
+    api_key = 'example-not-real'
+    return x
+",3,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0
+booking,0,"def booking_7(x):
+    return x
+",2,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+booking,1,"def booking_8(x):
+    try:
+        return float(x)
+    except Exception:
+        return None
+",5,1,0,0,0,1,1,1,2,2,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0
+booking,0,"def booking_8(x):
+    try:
+        return float(x)
+    except (ValueError, TypeError):
+        return None
+",5,1,0,0,0,1,1,1,2,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+booking,1,"def booking_9(x):
+    return x[4]
+",2,1,0,0,0,0,0,0,1,1,1,0,1,0,0,0,0,0,0,0,0,0,0,1,0
+booking,0,"def booking_9(x):
+    return x[4] if len(x) > 4 else None
+",2,1,0,1,0,1,0,0,2,1,1,0,1,0,0,0,0,0,0,0,0,0,0,1,0
+booking,1,"import pickle
+def booking_10(x):
+    return pickle.loads(x)
+",3,1,0,0,0,1,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+booking,0,"import json
+def booking_10(x):
+    return json.loads(x)
+",3,1,0,0,0,1,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+booking,1,"def booking_11(x):
+    return x + 1
+
+",2,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+booking,0,"def booking_11(x):
+    return x - 1
+
+",2,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0

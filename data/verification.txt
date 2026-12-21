@@ -1,0 +1,28 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_analyze_and_history (test_testmind.APITests.test_analyze_and_history) ... ok
+test_archive (test_testmind.APITests.test_archive) ... ok
+test_archive_invalid (test_testmind.APITests.test_archive_invalid) ... ok
+test_compare (test_testmind.APITests.test_compare) ... ok
+test_demo (test_testmind.APITests.test_demo) ... ok
+test_disabled_docker (test_testmind.APITests.test_disabled_docker) ... ok
+test_export (test_testmind.APITests.test_export) ... ok
+test_frontend (test_testmind.APITests.test_frontend) ... ok
+test_rag_consent_gate (test_testmind.APITests.test_rag_consent_gate) ... ok
+test_rag_requires_configuration (test_testmind.APITests.test_rag_requires_configuration) ... ok
+test_demo_regression (test_testmind.EngineTests.test_demo_regression) ... ok
+test_model_train (test_testmind.EngineTests.test_model_train) ... ok
+test_mutable_default (test_testmind.EngineTests.test_mutable_default) ... ok
+test_prediction (test_testmind.EngineTests.test_prediction) ... ok
+test_retrieval (test_testmind.EngineTests.test_retrieval) ... ok
+test_scan_never_executes (test_testmind.EngineTests.test_scan_never_executes) ... ok
+test_secret_value_not_echoed (test_testmind.EngineTests.test_secret_value_not_echoed) ... ok
+test_syntax (test_testmind.EngineTests.test_syntax) ... ok
+test_test_plan (test_testmind.EngineTests.test_test_plan) ... ok
+test_unsafe_eval (test_testmind.EngineTests.test_unsafe_eval) ... ok
+test_zero_divisor (test_testmind.EngineTests.test_zero_divisor) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 2.423s
+
+OK

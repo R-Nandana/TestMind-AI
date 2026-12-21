@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TestMind AI | Software Quality Intelligence</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="#workspace"><span class="logo">T<span>✦</span></span><div>TestMind <b>AI</b><small>Software quality intelligence</small></div></a>
+  <div class="nav-label">WORKSPACE</div>
+  <button class="nav active" data-view="workspace"><span class="nav-icon">◫</span> Code analysis</button>
+  <button class="nav" data-view="tests"><span class="nav-icon">✓</span> Automated testing</button>
+  <button class="nav" data-view="compare"><span class="nav-icon">⇄</span> Regression analysis</button>
+  <button class="nav" data-view="repository"><span class="nav-icon">▤</span> Project scan</button>
+  <div class="nav-label">INTELLIGENCE</div>
+  <button class="nav" data-view="assistant"><span class="nav-icon">✧</span> Code intelligence</button>
+  <button class="nav" data-view="research"><span class="nav-icon">▥</span> Model lab</button>
+  <div class="nav-label">MANAGE</div>
+  <button class="nav" data-view="history"><span class="nav-icon">◷</span> Analysis history</button>
+  <div class="sidebar-bottom"><div class="system"><i id="system-dot"></i><div><strong id="status">Connecting</strong><small id="runner">Checking services…</small></div></div><button id="theme" class="secondary wide">Switch to light mode</button></div>
+</aside>
+<main>
+<header class="top"><button id="mobile-menu" class="secondary" aria-label="Toggle navigation">☰</button><div class="crumb">Workspace <span>/</span> <strong id="crumb">Code analysis</strong></div><div class="top-right"><a class="secondary api-link" href="/docs" target="_blank" rel="noopener">API docs</a><span class="local">Local workspace</span></div></header>
+<div class="content">
+<section id="workspace" class="view active">
+<div class="page-head"><div><h1>Code intelligence workspace</h1><p>Inspect Python code, surface potential defects and understand experimental risk predictions.</p></div><button class="secondary" id="demo">Load example</button></div>
+<div class="metrics">
+<div class="metric"><span>Potential findings</span><strong id="metric-count">—</strong><small>Static analysis</small></div>
+<div class="metric"><span>Elevated severity</span><strong id="metric-high">—</strong><small>Critical + high</small></div>
+<div class="metric"><span>Experimental risk score</span><strong id="metric-risk">—</strong><small id="metric-risk-note">Random Forest</small></div>
+<div class="metric"><span>Test candidates</span><strong id="metric-tests">—</strong><small>Proposed, not executed</small></div>
+</div>
+<div class="work-grid">
+<article class="panel editor-panel"><div class="panel-head"><div><h2>Source editor</h2><p>Upload or paste Python source.</p></div><label class="secondary file-button">Open .py<input id="file" type="file" accept=".py,text/plain" hidden></label></div>
+<div class="editor-top"><i></i><span id="filename">source.py</span><span class="editor-lang">Python</span></div>
+<div class="editor"><pre id="numbers" aria-hidden="true">1</pre><textarea id="source" spellcheck="false" aria-label="Python source code" placeholder="# Paste Python source"></textarea></div>
+<div class="editor-footer"><span id="line-count">0 lines</span><button id="analyze" class="primary">Run analysis <span>▶</span></button></div></article>
+<article class="panel risk-panel"><div class="panel-head"><div><h2>Risk assessment</h2><p>Model output and explanation</p></div></div><div class="risk-body"><div class="gauge" id="gauge"><div><strong id="risk-label">—</strong><small>ML score</small></div></div><div id="risk-band" class="risk-band">Awaiting analysis</div><p class="muted" id="risk-method">Run analysis to identify contributing features.</p><div class="feature-bars" id="features"></div></div><div class="notice">Research prototype trained on synthetic examples by default. Scores are not calibrated defect probabilities.</div></article></div>
+<article class="panel"><div class="panel-head findings-head"><div><h2>Findings explorer</h2><p>Potential defects with evidence and suggested remediation.</p></div><div class="actions"><select id="severity" aria-label="Filter severity"><option value="all">All severities</option><option>critical</option><option>high</option><option>medium</option><option>low</option></select><button id="report" class="secondary" disabled>Export JSON</button><button id="csv" class="secondary" disabled>CSV</button></div></div><div id="findings" class="empty">Run code analysis to inspect the findings.</div></article>
+</section>
+<section id="tests" class="view"><div class="page-head"><div><h1>Automated testing</h1><p>Generate candidate inputs, confirm their expected behaviour and execute tests.</p></div><button class="secondary" id="example-tests">Load example tests</button></div>
+<div class="two-grid"><article class="panel"><div class="panel-head"><div><h2>Test configuration</h2><p>JSON cases for the source in your workspace.</p></div><button id="generate" class="primary">Generate candidates</button></div><div class="panel-body"><textarea class="json-editor" id="cases" aria-label="Editable test cases" spellcheck="false">[]</textarea><div class="notice">Set expected_set to true after checking the expected value, or provide the expected exception class in raises. Unconfirmed tests are skipped.</div><div class="actions"><button class="secondary" id="export-tests">Download Pytest</button><button class="primary" id="run-tests">Run in Docker</button></div></div></article>
+<article class="panel"><div class="panel-head"><div><h2>Execution results</h2><p>Actual pass/fail and source-line tracing.</p></div></div><div class="panel-body"><div id="test-results" class="empty">No test runs yet.</div><button class="secondary wide" id="run-demo">Run built-in before/after demo</button><div class="notice">Only built-in trusted fixtures can run without Docker. Uploaded code always requires an isolated Docker runner.</div></div></article></div></section>
+<section id="compare" class="view"><div class="page-head"><div><h1>Regression analysis</h1><p>Compare findings between an earlier revision and your current source.</p></div><button id="example-compare" class="secondary">Load before / after example</button></div><div class="two-grid"><article class="panel"><div class="panel-head"><h2>Previous version</h2></div><textarea id="previous" class="json-editor comparison-editor" aria-label="Previous source" spellcheck="false"></textarea></article><article class="panel"><div class="panel-head"><h2>Current version</h2><button id="compare-current" class="secondary">Copy workspace code</button></div><textarea id="current" class="json-editor comparison-editor" aria-label="Current source" spellcheck="false"></textarea></article></div><button id="compare-run" class="primary section-button">Compare revisions</button><article class="panel"><div class="panel-head"><h2>Changes in static findings</h2></div><div id="comparison" class="empty">Compare versions to inspect changes.</div></article></section>
+<section id="repository" class="view"><div class="page-head"><div><h1>Project scan</h1><p>Analyse Python files from a local or GitHub project ZIP without extracting or running them.</p></div></div><article class="panel"><div class="upload-area"><div class="upload-symbol">▤</div><h2>Upload project archive</h2><p>ZIP archive · up to 30 Python files and 500 KB of uncompressed Python source.</p><label class="primary file-button">Select ZIP file<input id="zip" type="file" accept=".zip" hidden></label><small>For GitHub repositories, download an authorised repository as ZIP first.</small></div></article><article class="panel"><div class="panel-head"><h2>Project findings</h2></div><div id="project-results" class="empty">Upload a Python project to analyse it.</div></article></section>
+<section id="assistant" class="view"><div class="page-head"><div><h1>Code intelligence</h1><p>Retrieve relevant functions and remediation guidance from your workspace.</p></div></div><article class="panel"><div class="panel-head"><div><h2>Repository-aware retrieval</h2><p>Local TF-IDF or optional local CodeBERT embeddings; no LLM required.</p></div></div><div class="panel-body"><label for="question">What do you want to investigate?</label><textarea id="question" class="question" placeholder="Why might division fail with zero?"></textarea><label class="consent"><input type="checkbox" id="llm-consent"> Generate an AI answer using configured provider (send selected excerpts and question)</label><button id="ask" class="primary">Retrieve context</button><div id="retrieval" class="empty">Ask a question about the source code.</div></div></article></section>
+<section id="research" class="view"><div class="page-head"><div><h1>Model lab</h1><p>Reproducible machine learning experiments and measured model performance.</p></div><button id="load-models" class="primary">Load evaluation</button></div><div id="model-results" class="empty panel">Load the actual model evaluation from the backend.</div></section>
+<section id="history" class="view"><div class="page-head"><div><h1>Analysis history</h1><p>Recent analysis summaries saved in the local database.</p></div><div class="actions"><button id="refresh-history" class="secondary">Refresh</button><button id="clear-history" class="danger">Clear history</button></div></div><article class="panel" id="history-results"><div class="empty">Loading history…</div></article></section>
+<div id="feedback" class="toast" role="status" hidden></div>
+<footer>TestMind AI · Python software quality research prototype</footer>
+</div></main></div>
+<script src="/app.js"></script>
+</body></html>
