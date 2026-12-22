@@ -22,7 +22,7 @@ function updateLines(){const n=$("source").value.split("\n").length;$("numbers")
 $("source").addEventListener("input",updateLines);$("source").addEventListener("scroll",()=>{$("numbers").scrollTop=$("source").scrollTop});
 $("source").addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();const t=e.currentTarget;const a=t.selectionStart,b=t.selectionEnd;t.setRangeText("    ",a,b,"end");updateLines()}});
 function setTheme(theme){document.documentElement.dataset.theme=theme;$("theme").textContent="Switch to "+(theme==="dark"?"light":"dark")+" mode";try{localStorage.setItem("tm-theme",theme)}catch{}}
-try{setTheme(localStorage.getItem("tm-theme")==="light"?"light":"dark")}catch{setTheme("dark")}
+try{setTheme(localStorage.getItem("tm-theme")==="dark"?"dark":"light")}catch{setTheme("light")}
 $("theme").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
 $("mobile-menu").onclick=()=>document.querySelector(".sidebar").classList.toggle("open");
 function view(id){
@@ -94,4 +94,27 @@ $("load-models").onclick=()=>action($("load-models"),loadModels);
 async function loadHistory(){try{const rows=hosted?browserHistory:await api("history");$("history-results").innerHTML=rows.length?'<div class="table-wrap"><table><thead><tr><th>File</th><th>Analysed</th><th>Findings</th><th>Risk score</th><th>Report</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+esc(x.filename)+'</td><td>'+esc(new Date(x.created).toLocaleString())+'</td><td>'+x.report.findings.length+'</td><td>'+esc(x.report.prediction?.score??"N/A")+'</td><td><button class="secondary history-download" data-id="'+x.id+'">JSON</button></td></tr>').join("")+'</tbody></table></div>':'<div class="empty">No saved analyses.</div>';document.querySelectorAll(".history-download").forEach(el=>el.onclick=()=>{const x=rows.find(r=>r.id===Number(el.dataset.id));download("analysis-"+x.id+".json",JSON.stringify(x,null,2))})}catch(e){$("history-results").textContent=e.message}}
 $("refresh-history").onclick=()=>action($("refresh-history"),loadHistory);
 $("clear-history").onclick=()=>{if(confirm("Remove all local analysis history?"))action($("clear-history"),async()=>{if(hosted){browserHistory=[];try{sessionStorage.removeItem("tm-history")}catch{}}else await api("history",undefined,"DELETE");await loadHistory();toast("History cleared.")})};
-(async()=>{try{const health=await api("health");hosted=Boolean(health.hosted);$("overview-mode").textContent=hosted?"Hosted research demo":"Local workspace";if(hosted){restoreHistory();document.querySelector(".local").textContent="Hosted demo";$("history-description").textContent="Recent summaries saved in this browser session only. No shared server history.";$("run-tests").disabled=true;$("run-tests").title="Use the local Docker installation to execute uploaded code";$("llm-consent").disabled=true;$("llm-consent").parentElement.title="External LLM calls are disabled in the public demo";$("hosting-note").hidden=false;}$("status").textContent="Backend online";$("system-dot").style.background="var(--green)";$("runner").textContent=health.runner;const d=await getDemo();setSource(d.source,"example.py");$("previous").value=d.source;$("current").value=d.fixed;$("cases").value=JSON.stringify(d.cases,null,2);renderReport(await api("analyze",state()));try{await runRequirement()}catch(e){$("verification-status").textContent="Check unavailable";$("verification-status").className="tag medium";$("requirement-results").textContent=e.message}}catch(e){$("status").textContent="Backend unavailable";$("overview-mode").textContent="Backend unavailable";toast(e.message,true)}})();
+(async()=>{try{const health=await api("health");hosted=Boolean(health.hosted);$("overview-mode").textContent="Downloadable tools";if(hosted){restoreHistory();document.querySelector(".local").textContent="Hosted demo";$("history-description").textContent="Recent summaries saved in this browser session only. No shared server history.";$("run-tests").disabled=true;$("run-tests").title="Use the local Docker installation to execute uploaded code";$("llm-consent").disabled=true;$("llm-consent").parentElement.title="External LLM calls are disabled in the public demo";$("hosting-note").hidden=false;}$("status").textContent="Backend online";$("system-dot").style.background="var(--green)";$("runner").textContent=health.runner;const d=await getDemo();setSource(d.source,"example.py");$("previous").value=d.source;$("current").value=d.fixed;$("cases").value=JSON.stringify(d.cases,null,2);if(location.hash==="#workspace")renderReport(await api("analyze",state()));}catch(e){$("status").textContent="Backend unavailable";$("overview-mode").textContent="Backend unavailable";toast(e.message,true)}})();
+
+let liveTimer, liveSeq=0, liveRepair=null;
+const sample="def calculate_total(price)\n    return price * 1.18";
+function scheduleLive(delay=350){
+ clearTimeout(liveTimer);const seq=++liveSeq;liveRepair=null;$("live-fix-panel").hidden=true;
+ $("live-state").textContent="Checking…";$("live-count").textContent="—";
+ liveTimer=setTimeout(async()=>{
+ const source=$("live-source").value;
+ if(!source.trim()){$("live-state").textContent="Enter Python source";$("live-findings").textContent="No code to analyse.";$("live-count").textContent="0";return}
+ if(source.length>120000){$("live-state").textContent="Source too large";return}
+ try{
+ const r=await api("live-check",{source,filename:"live-example.py"});if(seq!==liveSeq)return;
+ $("live-state").textContent=r.syntax_ok?"Syntax valid · analysis complete":"Syntax error detected";
+ $("live-count").textContent=r.findings.length+" finding"+(r.findings.length===1?"":"s");
+ $("live-findings").innerHTML=r.findings.length?r.findings.map(f=>'<div class="live-issue"><span class="tag '+esc(f.severity)+'">'+esc(f.severity)+'</span><small>Line '+esc(f.line)+'</small><h3>'+esc(f.title)+'</h3><p>'+esc(f.evidence)+'</p><p>'+esc(f.recommendation)+'</p></div>').join(""):'<div class="live-clear"><strong>✓ No findings in this scan</strong><p>Syntax passes and no supported risk patterns were detected. Tests are still needed.</p></div>';
+ if(r.fix){liveRepair={source,fix:r.fix};$("live-diff").textContent=r.fix.diff;$("live-fix-panel").hidden=false}
+ }catch(e){if(seq===liveSeq){$("live-state").textContent="Analysis unavailable";$("live-findings").textContent=e.message}}
+ },delay)
+}
+$("live-source").addEventListener("input",()=>scheduleLive());
+$("live-reset").onclick=()=>{$("live-source").value=sample;scheduleLive(0)};
+$("live-apply").onclick=()=>{if(liveRepair && liveRepair.source===$("live-source").value){$("live-source").value=liveRepair.fix.fixed;scheduleLive(0)}};
+scheduleLive(0);

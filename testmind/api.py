@@ -2,6 +2,9 @@ from pathlib import Path
 from typing import Any
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
+from fastapi.responses import Response
+from .packages import desktop_zip, extension_vsix
+from .monitor import inspect_source
 from pydantic import BaseModel, Field
 from collections import Counter
 import base64, io, zipfile, json, os
@@ -128,4 +131,17 @@ def archive(data:Archive):
             if not result:raise ValueError("No supported Python files in the archive.")
             return {"files":result,"total_findings":sum(len(x["findings"]) for x in result)}
     except (ValueError,zipfile.BadZipFile,RuntimeError) as e:raise HTTPException(400,str(e))
+@app.get("/download/desktop")
+def download_desktop():
+    return Response(desktop_zip(),media_type="application/zip",headers={"Content-Disposition":'attachment; filename="TestMind-AI-Desktop.zip"'})
+
+@app.get("/download/vscode")
+def download_vscode():
+    return Response(extension_vsix(),media_type="application/octet-stream",headers={"Content-Disposition":'attachment; filename="TestMind-AI-2.0.0.vsix"'})
+
+@app.post("/api/live-check")
+def live_check(data:Source):
+    try:return inspect_source(data.source,data.filename)
+    except (ValueError,RecursionError) as e:raise HTTPException(400,str(e))
+
 app.mount("/",StaticFiles(directory=Path(__file__).with_name("web"),html=True),name="web")

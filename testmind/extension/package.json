@@ -1,0 +1,16 @@
+{
+  "name":"testmind-ai-local",
+  "displayName":"TestMind AI — Live Code Monitor",
+  "description":"Local Python diagnostics, risk findings, and reviewable syntax repairs while typing.",
+  "version":"2.0.0",
+  "publisher":"NandanaR",
+  "engines":{"vscode":"^1.85.0"},
+  "categories":["Linters","Other"],
+  "activationEvents":["onLanguage:python","onCommand:testmind.scan"],
+  "main":"./extension.js",
+  "capabilities":{"untrustedWorkspaces":{"supported":false}},
+  "contributes":{
+    "commands":[{"command":"testmind.scan","title":"TestMind: Scan active Python file"}],
+    "configuration":{"title":"TestMind AI","properties":{"testmind.pythonPath":{"type":"string","default":"","description":"Trusted local Python executable (3.10+). Leave empty to use python on Windows or python3 elsewhere."},"testmind.enabled":{"type":"boolean","default":true,"description":"Analyze open Python files while typing."}}}
+  }
+}

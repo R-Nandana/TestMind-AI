@@ -241,3 +241,16 @@ Import this repository into Vercel as a FastAPI project. The root `app.py` expor
 ## Redesigned verification workspace
 
 The redesigned web workspace includes a new overview, responsive light/dark themes, and a runnable requirement-verification example. The checkout requirement specifies a 10% discount for purchases of 1,000 units or more. The original implementation incorrectly excludes exactly 1,000; the corrected implementation passes the same four predefined tests. The website executes only fixed, reviewed code for this demonstration. Its pass/fail indicators apply only to these cases, not to unrestricted software or a full release approval. The desktop monitor, VS Code extension, real-world model validation, mutation testing and ML-driven test prioritization remain future development work.
+
+## Version 2 — local-first live error monitoring
+
+The core deliverable is now the standalone desktop companion, not a website that requires manually uploading code. The Vercel site provides downloads and a live sample editor. Install either or both:
+
+- **Desktop:** [download portable ZIP](https://testmind-ai-five.vercel.app/download/desktop). Extract, install Python 3.10+ with Tk, double-click `Start TestMind.bat` (Windows), or run `python3 -m testmind.desktop.main` (macOS/Linux). Select a project directory; the app rescans changed saved Python files about every 1.5 seconds, reports new/resolved findings, and exports summaries locally.
+- **IDE:** [download VSIX](https://testmind-ai-five.vercel.app/download/vscode). VS Code Extensions → … → Install from VSIX. Python must be on PATH or configured with the user-level `testmind.pythonPath` setting. It scans unsaved edits after a 450 ms debounce and publishes Problems diagnostics; approved missing-colon quick fixes are applied to the current document version.
+- **Runtime evidence:** Run the program yourself, e.g. `python app.py 2> errors.log`, then attach that log to the desktop app. It tracks appended Python tracebacks and shows exception, file, and line. It does not intercept arbitrary terminal sessions or execute project code.
+- **Repairs:** Only unambiguous missing-colon repairs that pass compilation are automated, after explicit review. Other findings show evidence and recommendations; no blanket auto-fixing or guarantees of behavioral correctness.
+- **AI:** Optional experimental Random Forest risk ranking on desktop (install the included requirements-ml.txt), existing web model lab, and rule/AST analysis. Synthetic training data is not field-validated. The standalone monitor and IDE extension operate offline and do not upload source; the website sends typed demo code to its API, so avoid private code there.
+- **Limits:** Python 3.10+, max 500 Python files, 120 KB each, excludes dependency/cache directories and symlinks. Desktop ZIP requires Python/Tk; not a signed native executable. VSIX is locally installable, not listed in the VS Code Marketplace. No background system service; keep the desktop window open. Full requirement-based test generation/execution remains in the local Docker/web workspace.
+
+Development: run `python -m testmind.desktop.main` or use `python -m unittest discover -s tests -v`. The download endpoints generate packages from the committed sources.

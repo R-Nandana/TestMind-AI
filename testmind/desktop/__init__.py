@@ -1,0 +1,1 @@
+"""Standalone Tk desktop monitor."""

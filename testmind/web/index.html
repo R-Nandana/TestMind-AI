@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TestMind AI | Predictive Software Quality</title>
-<meta name="description" content="TestMind AI provides evidence-driven Python analysis, requirement verification, defect risk assessment and regression testing.">
+<title>TestMind AI — Your live code monitor</title>
+<meta name="description" content="Download TestMind AI to monitor Python projects locally, detect errors and review verified repairs.">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <div class="shell">
 <aside class="sidebar">
-  <a class="brand" href="#overview"><span class="logo" aria-hidden="true">T<span>+</span></span><div>TestMind<span class="brand-ai"> AI</span><small>Software quality engineering</small></div></a>
+  <a class="brand" href="#overview"><span class="logo" aria-hidden="true">T<span>+</span></span><div>TestMind<span class="brand-ai"> AI</span><small>Local code companion</small></div></a>
   <div class="nav-label">WORKSPACE</div>
-  <button class="nav active" data-view="overview"><span class="nav-icon">▦</span> Overview</button>
+  <button class="nav active" data-view="overview"><span class="nav-icon">▦</span> Get started</button>
   <button class="nav" data-view="workspace"><span class="nav-icon">◫</span> Code analysis</button>
   <button class="nav" data-view="tests"><span class="nav-icon">✓</span> Automated testing</button>
   <button class="nav" data-view="compare"><span class="nav-icon">⇄</span> Regression analysis</button>
@@ -24,14 +24,32 @@
   <div class="sidebar-bottom"><div class="system"><i id="system-dot"></i><div><strong id="status">Connecting</strong><small id="runner">Checking services…</small></div></div><button id="theme" class="secondary wide">Switch to light mode</button></div>
 </aside>
 <main>
-<header class="top"><button id="mobile-menu" class="secondary" aria-label="Toggle navigation">☰</button><div class="crumb">Workspace <span>/</span> <strong id="crumb">Overview</strong></div><div class="top-right"><a class="text-link api-link" href="https://github.com/R-Nandana/TestMind-AI" target="_blank" rel="noopener">GitHub</a><a class="secondary api-link" href="/docs" target="_blank" rel="noopener">API docs</a><span class="local">Local workspace</span></div></header>
+<header class="top"><button id="mobile-menu" class="secondary" aria-label="Toggle navigation">☰</button><div class="crumb">TestMind <span>/</span> <strong id="crumb">Get started</strong></div><div class="top-right"><a class="text-link api-link" href="https://github.com/R-Nandana/TestMind-AI" target="_blank" rel="noopener">GitHub</a><a class="secondary api-link" href="/docs" target="_blank" rel="noopener">API docs</a><span class="local">Local workspace</span></div></header>
 <div class="content">
 <section id="overview" class="view active">
-  <div class="overview-title"><div><h1>Quality overview</h1><p>Analyse, verify and improve the behaviour of your software.</p></div><span class="mode-label" id="overview-mode">Checking workspace…</span></div>
-  <article class="hero">
-    <div class="hero-copy"><h2>Beyond debugging.<br><span>Verified software.</span></h2><p>Go beyond syntax errors. Assess defect risk, validate business requirements, and measure the impact of a code change with reproducible evidence.</p><div class="hero-actions"><button class="primary hero-button" data-open="workspace">Analyse your code</button><button class="secondary hero-button" id="hero-verify">Run requirement check</button></div><div class="hero-note"><span class="signal"></span> Python analysis · approved tests · explainable risk</div></div>
-    <div class="hero-terminal"><div class="terminal-bar"><span class="terminal-dots"><i></i><i></i><i></i></span><span>checkout.py</span><span class="terminal-label">PYTHON</span></div><div class="terminal-code"><div><b>1</b><span><em>def</em> <strong>calculate_discount</strong>(amount):</span></div><div><b>2</b><span class="code-indent"><em>if</em> amount <mark>&gt;</mark> <i>1000</i>:</span></div><div><b>3</b><span class="code-indent2"><em>return</em> amount * <i>0.10</i></span></div><div><b>4</b><span class="code-indent"><em>return</em> <i>0</i></span></div></div><div class="terminal-finding"><div class="finding-symbol">!</div><div><strong>Boundary condition</strong><small>Will a purchase of exactly 1,000 receive a discount?</small></div></div><div class="terminal-footer"><span>Syntax is valid.</span><strong>Behaviour needs verification.</strong></div></div>
+  <div class="overview-title"><div><h1>Code with confidence.</h1><p>Your local code monitor, independent of the editor you use.</p></div><span class="mode-label" id="overview-mode">Downloadable tools</span></div>
+  <article class="hero product-hero">
+    <div class="hero-copy"><div class="product-label"><span class="signal"></span> LOCAL-FIRST • PYTHON</div><h2>Catch errors<br>as you code.<br><span>Fix with evidence.</span></h2><p>Download TestMind AI, choose a project, and keep working in your favourite editor. Find syntax errors, risky patterns and observed runtime errors without sending your files to the cloud.</p>
+    <div class="hero-actions"><a class="primary hero-button" href="/download/desktop" download>↓ Download desktop app</a><a class="secondary hero-button" href="/download/vscode" download>Get VS Code extension</a></div><p class="download-note">Desktop ZIP + Python 3.10 or newer · VSIX installs locally</p></div>
+    <div class="monitor-preview"><div class="preview-top"><div class="terminal-dots"><i></i><i></i><i></i></div><strong>TestMind on your computer</strong><span class="preview-pill"><i></i> Example</span></div>
+     <div class="preview-body"><div class="preview-heading"><span>PROJECT MONITOR</span><span>Python</span></div><div class="preview-metrics"><div><small>Watching</small><strong>checkout.py</strong></div><div><small>Diagnostics</small><strong class="preview-alert">1 error</strong></div></div>
+      <div class="preview-error"><div><span>● SYNTAX ERROR</span><small>Line 1</small></div><code>def calculate_total(price) <mark>missing :</mark></code><p>Expected a colon after the function header.</p></div>
+      <div class="preview-fix"><span>Repair preview</span><code>+ Insert missing colon</code><small>Recompile, review and apply</small></div>
+      <div class="preview-footer"><span>◉ Local scan</span><span>Source stays on device</span></div></div>
+    </div>
   </article>
+  <div class="section-heading"><div><h2>Try live error detection</h2><p>Type in this browser demo to see diagnostics update automatically. Only use sample or non-confidential code.</p></div><button class="secondary" id="live-reset">Reset sample</button></div>
+  <div class="live-grid">
+    <article class="panel live-editor"><div class="panel-head"><div><h2>Python editor</h2><p>Live analysis on text changes</p></div><span class="tag neutral">Web demo</span></div><textarea id="live-source" spellcheck="false" aria-label="Live Python example">def calculate_total(price)
+    return price * 1.18</textarea><div class="live-footer"><span id="live-state" role="status">Waiting for analysis</span><span>Python 3</span></div></article>
+    <article class="panel"><div class="panel-head"><div><h2>Live diagnostics</h2><p>Line, evidence and remediation</p></div><span class="tag neutral" id="live-count">—</span></div><div class="panel-body"><div id="live-findings" class="live-findings">Edit the sample to run a check.</div><div id="live-fix-panel" hidden><h3>Review suggested change</h3><pre id="live-diff"></pre><button id="live-apply" class="primary">Apply syntax fix</button><p class="footnote">A successful compilation verifies syntax, not correctness.</p></div></div></article>
+  </div>
+  <div class="section-heading"><div><h2>Install and connect</h2><p>Two ways to keep TestMind by your side.</p></div></div>
+  <div class="install-grid">
+    <article class="panel"><div class="panel-body"><span class="workflow-icon">▣</span><h2>Desktop monitor</h2><p>Watches saved Python files in any editor.</p><ol><li>Download and extract the ZIP.</li><li>Install Python 3.10+ with Tk if needed.</li><li>Double-click Start TestMind.bat on Windows, then choose a project folder.</li></ol><a class="primary" href="/download/desktop" download>Download ZIP</a><p class="footnote">macOS/Linux: run <code>python3 -m testmind.desktop.main</code> from the extracted folder.</p></div></article>
+    <article class="panel"><div class="panel-body"><span class="workflow-icon green-icon">⌘</span><h2>VS Code extension</h2><p>Detects potential errors even before you save.</p><ol><li>Download the VSIX and install Python 3.10+.</li><li>VS Code → Extensions → … → Install from VSIX.</li><li>Open a trusted Python project and edit a file; inspect the Problems panel.</li></ol><a class="primary" href="/download/vscode" download>Download VSIX</a><p class="footnote">Local installation, not published on the Marketplace.</p></div></article>
+  </div>
+  <div class="section-heading"><div><h2>More than syntax highlighting</h2><p>Pair local diagnostics with evidence-driven software testing.</p></div><button class="secondary" id="hero-verify">Run example checks</button></div>
   <div class="section-heading"><div><h2>Requirement verification</h2><p>A runnable example of a logic defect that can pass syntax checks.</p></div><button id="requirement-run" class="secondary">Run checks</button></div>
   <div class="verification-grid">
     <article class="panel requirement-panel"><div class="panel-head"><div><h2>Acceptance criterion</h2><p>Checkout discount policy</p></div><span class="tag neutral">Fixed example</span></div><div class="panel-body"><p class="requirement-text" id="requirement-text">Purchases of 1,000 units or more receive a 10% discount; smaller purchases receive zero.</p><div class="code-change"><div><span>Original condition</span><code>amount &gt; 1000</code></div><div><span>Corrected condition</span><code>amount &gt;= 1000</code></div></div><button id="inspect-requirement" class="secondary" disabled>Inspect example source</button></div></article>
@@ -66,7 +84,7 @@
 <section id="research" class="view"><div class="page-head"><div><h1>Model lab</h1><p>Reproducible machine learning experiments and measured model performance.</p></div><button id="load-models" class="primary">Load evaluation</button></div><div id="model-results" class="empty panel">Load the actual model evaluation from the backend.</div></section>
 <section id="history" class="view"><div class="page-head"><div><h1>Analysis history</h1><p id="history-description">Recent analysis summaries saved in the local database.</p></div><div class="actions"><button id="refresh-history" class="secondary">Refresh</button><button id="clear-history" class="danger">Clear history</button></div></div><article class="panel" id="history-results"><div class="empty">Loading history…</div></article></section>
 <div id="hosting-note" class="notice hosting-notice" hidden>Hosted portfolio demo: do not upload confidential code. User code is analysed but never executed online. Use the <a href="https://github.com/R-Nandana/TestMind-AI" target="_blank" rel="noopener">local Docker project</a> for custom test execution.</div><div id="feedback" class="toast" role="status" hidden></div>
-<footer><span>TestMind AI · Research prototype</span><a href="https://github.com/R-Nandana/TestMind-AI" target="_blank" rel="noopener">Source & documentation</a></footer>
+<footer><span>TestMind AI · Local-first Python monitoring</span><a href="https://github.com/R-Nandana/TestMind-AI" target="_blank" rel="noopener">Source & documentation</a></footer>
 </div></main></div>
 <script src="/app.js"></script>
 </body></html>
