@@ -46,3 +46,22 @@ DEMO_CASES=[
 {"name":"First item of list","function":"first_item","args":[[3,4]],"expected":3,"expected_set":True,"raises":""},
 {"name":"First item of empty list","function":"first_item","args":[[]],"expected":None,"expected_set":True,"raises":""},
 ]
+
+# A fixed, deterministic requirement-verification example. The public route accepts no source.
+DISCOUNT_REQUIREMENT = "Purchases of 1,000 units or more receive a 10% discount; smaller purchases receive zero."
+DISCOUNT_BEFORE = """def calculate_discount(amount):
+    if amount > 1000:
+        return amount * 0.10
+    return 0
+"""
+DISCOUNT_AFTER = """def calculate_discount(amount):
+    if amount >= 1000:
+        return amount * 0.10
+    return 0
+"""
+DISCOUNT_CASES = [
+    {"name": "Below boundary", "function": "calculate_discount", "args": [999], "expected": 0, "expected_set": True, "raises": ""},
+    {"name": "At boundary", "function": "calculate_discount", "args": [1000], "expected": 100, "expected_set": True, "raises": ""},
+    {"name": "Above boundary", "function": "calculate_discount", "args": [1100], "expected": 110, "expected_set": True, "raises": ""},
+    {"name": "Larger purchase", "function": "calculate_discount", "args": [2000], "expected": 200, "expected_set": True, "raises": ""},
+]

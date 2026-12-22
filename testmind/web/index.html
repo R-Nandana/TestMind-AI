@@ -2,15 +2,17 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TestMind AI | Software Quality Intelligence</title>
+<title>TestMind AI | Predictive Software Quality</title>
+<meta name="description" content="TestMind AI provides evidence-driven Python analysis, requirement verification, defect risk assessment and regression testing.">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <div class="shell">
 <aside class="sidebar">
-  <a class="brand" href="#workspace"><span class="logo">T<span>✦</span></span><div>TestMind <b>AI</b><small>Software quality intelligence</small></div></a>
+  <a class="brand" href="#overview"><span class="logo" aria-hidden="true">T<span>+</span></span><div>TestMind<span class="brand-ai"> AI</span><small>Software quality engineering</small></div></a>
   <div class="nav-label">WORKSPACE</div>
-  <button class="nav active" data-view="workspace"><span class="nav-icon">◫</span> Code analysis</button>
+  <button class="nav active" data-view="overview"><span class="nav-icon">▦</span> Overview</button>
+  <button class="nav" data-view="workspace"><span class="nav-icon">◫</span> Code analysis</button>
   <button class="nav" data-view="tests"><span class="nav-icon">✓</span> Automated testing</button>
   <button class="nav" data-view="compare"><span class="nav-icon">⇄</span> Regression analysis</button>
   <button class="nav" data-view="repository"><span class="nav-icon">▤</span> Project scan</button>
@@ -22,10 +24,25 @@
   <div class="sidebar-bottom"><div class="system"><i id="system-dot"></i><div><strong id="status">Connecting</strong><small id="runner">Checking services…</small></div></div><button id="theme" class="secondary wide">Switch to light mode</button></div>
 </aside>
 <main>
-<header class="top"><button id="mobile-menu" class="secondary" aria-label="Toggle navigation">☰</button><div class="crumb">Workspace <span>/</span> <strong id="crumb">Code analysis</strong></div><div class="top-right"><a class="secondary api-link" href="/docs" target="_blank" rel="noopener">API docs</a><span class="local">Local workspace</span></div></header>
+<header class="top"><button id="mobile-menu" class="secondary" aria-label="Toggle navigation">☰</button><div class="crumb">Workspace <span>/</span> <strong id="crumb">Overview</strong></div><div class="top-right"><a class="text-link api-link" href="https://github.com/R-Nandana/TestMind-AI" target="_blank" rel="noopener">GitHub</a><a class="secondary api-link" href="/docs" target="_blank" rel="noopener">API docs</a><span class="local">Local workspace</span></div></header>
 <div class="content">
-<section id="workspace" class="view active">
-<div class="page-head"><div><h1>Code intelligence workspace</h1><p>Inspect Python code, surface potential defects and understand experimental risk predictions.</p></div><button class="secondary" id="demo">Load example</button></div>
+<section id="overview" class="view active">
+  <div class="overview-title"><div><h1>Quality overview</h1><p>Analyse, verify and improve the behaviour of your software.</p></div><span class="mode-label" id="overview-mode">Checking workspace…</span></div>
+  <article class="hero">
+    <div class="hero-copy"><h2>Beyond debugging.<br><span>Verified software.</span></h2><p>Go beyond syntax errors. Assess defect risk, validate business requirements, and measure the impact of a code change with reproducible evidence.</p><div class="hero-actions"><button class="primary hero-button" data-open="workspace">Analyse your code</button><button class="secondary hero-button" id="hero-verify">Run requirement check</button></div><div class="hero-note"><span class="signal"></span> Python analysis · approved tests · explainable risk</div></div>
+    <div class="hero-terminal"><div class="terminal-bar"><span class="terminal-dots"><i></i><i></i><i></i></span><span>checkout.py</span><span class="terminal-label">PYTHON</span></div><div class="terminal-code"><div><b>1</b><span><em>def</em> <strong>calculate_discount</strong>(amount):</span></div><div><b>2</b><span class="code-indent"><em>if</em> amount <mark>&gt;</mark> <i>1000</i>:</span></div><div><b>3</b><span class="code-indent2"><em>return</em> amount * <i>0.10</i></span></div><div><b>4</b><span class="code-indent"><em>return</em> <i>0</i></span></div></div><div class="terminal-finding"><div class="finding-symbol">!</div><div><strong>Boundary condition</strong><small>Will a purchase of exactly 1,000 receive a discount?</small></div></div><div class="terminal-footer"><span>Syntax is valid.</span><strong>Behaviour needs verification.</strong></div></div>
+  </article>
+  <div class="section-heading"><div><h2>Requirement verification</h2><p>A runnable example of a logic defect that can pass syntax checks.</p></div><button id="requirement-run" class="secondary">Run checks</button></div>
+  <div class="verification-grid">
+    <article class="panel requirement-panel"><div class="panel-head"><div><h2>Acceptance criterion</h2><p>Checkout discount policy</p></div><span class="tag neutral">Fixed example</span></div><div class="panel-body"><p class="requirement-text" id="requirement-text">Purchases of 1,000 units or more receive a 10% discount; smaller purchases receive zero.</p><div class="code-change"><div><span>Original condition</span><code>amount &gt; 1000</code></div><div><span>Corrected condition</span><code>amount &gt;= 1000</code></div></div><button id="inspect-requirement" class="secondary" disabled>Inspect example source</button></div></article>
+    <article class="panel proof-panel"><div class="panel-head"><div><h2>Execution evidence</h2><p>Same four approved test cases</p></div><span class="tag neutral" id="verification-status" aria-live="polite">Not run</span></div><div class="panel-body"><div class="proof-metrics"><div><small>Original</small><strong id="before-pass">—</strong><div class="proof-track"><i id="before-bar"></i></div><span id="before-gate">Awaiting checks</span></div><div><small>Corrected</small><strong id="after-pass">—</strong><div class="proof-track"><i id="after-bar"></i></div><span id="after-gate">Awaiting checks</span></div></div><div id="requirement-results" class="proof-results">Run the check to view actual test results.</div><p class="footnote">Verification applies only to the defined acceptance cases.</p></div></article>
+  </div>
+  <div class="section-heading"><div><h2>Engineering workspace</h2><p>Choose a task to begin.</p></div></div>
+  <div class="workflow-grid"><button class="workflow-card" data-open="workspace"><span class="workflow-icon">◫</span><strong>Assess source code</strong><span>Inspect code findings and an experimental ML risk signal.</span><small>Code analysis</small></button><button class="workflow-card" data-open="tests"><span class="workflow-icon green-icon">✓</span><strong>Generate and verify tests</strong><span>Create test candidates, export Pytest and run the trusted demo.</span><small>Automated testing</small></button><button class="workflow-card" data-open="compare"><span class="workflow-icon violet-icon">⇄</span><strong>Review code changes</strong><span>Compare current and previous versions of source code.</span><small>Regression analysis</small></button></div>
+  <div class="local-callout"><div><strong>Need private project testing?</strong><p>Run the local project with Docker to execute your own code in an isolated environment.</p></div><a class="secondary" href="https://github.com/R-Nandana/TestMind-AI#readme" target="_blank" rel="noopener">Local setup guide</a></div>
+</section>
+<section id="workspace" class="view">
+<div class="page-head"><div><h1>Code assessment</h1><p>Investigate Python findings, inspect source evidence, and evaluate an experimental defect-risk score.</p></div><button class="secondary" id="demo">Load example</button></div>
 <div class="metrics">
 <div class="metric"><span>Potential findings</span><strong id="metric-count">—</strong><small>Static analysis</small></div>
 <div class="metric"><span>Elevated severity</span><strong id="metric-high">—</strong><small>Critical + high</small></div>
@@ -48,8 +65,8 @@
 <section id="assistant" class="view"><div class="page-head"><div><h1>Code intelligence</h1><p>Retrieve relevant functions and remediation guidance from your workspace.</p></div></div><article class="panel"><div class="panel-head"><div><h2>Repository-aware retrieval</h2><p>Local TF-IDF or optional local CodeBERT embeddings; no LLM required.</p></div></div><div class="panel-body"><label for="question">What do you want to investigate?</label><textarea id="question" class="question" placeholder="Why might division fail with zero?"></textarea><label class="consent"><input type="checkbox" id="llm-consent"> Generate an AI answer using configured provider (send selected excerpts and question)</label><button id="ask" class="primary">Retrieve context</button><div id="retrieval" class="empty">Ask a question about the source code.</div></div></article></section>
 <section id="research" class="view"><div class="page-head"><div><h1>Model lab</h1><p>Reproducible machine learning experiments and measured model performance.</p></div><button id="load-models" class="primary">Load evaluation</button></div><div id="model-results" class="empty panel">Load the actual model evaluation from the backend.</div></section>
 <section id="history" class="view"><div class="page-head"><div><h1>Analysis history</h1><p id="history-description">Recent analysis summaries saved in the local database.</p></div><div class="actions"><button id="refresh-history" class="secondary">Refresh</button><button id="clear-history" class="danger">Clear history</button></div></div><article class="panel" id="history-results"><div class="empty">Loading history…</div></article></section>
-<div id="hosting-note" class="notice" hidden>Hosted portfolio demo: do not upload confidential code. User code is analysed but never executed online. Use the <a href="https://github.com/R-Nandana/TestMind-AI" target="_blank" rel="noopener">local Docker project</a> for custom test execution.</div><div id="feedback" class="toast" role="status" hidden></div>
-<footer>TestMind AI · Python software quality research prototype</footer>
+<div id="hosting-note" class="notice hosting-notice" hidden>Hosted portfolio demo: do not upload confidential code. User code is analysed but never executed online. Use the <a href="https://github.com/R-Nandana/TestMind-AI" target="_blank" rel="noopener">local Docker project</a> for custom test execution.</div><div id="feedback" class="toast" role="status" hidden></div>
+<footer><span>TestMind AI · Research prototype</span><a href="https://github.com/R-Nandana/TestMind-AI" target="_blank" rel="noopener">Source & documentation</a></footer>
 </div></main></div>
 <script src="/app.js"></script>
 </body></html>

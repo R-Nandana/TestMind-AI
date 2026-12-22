@@ -10,7 +10,7 @@ from .ml import train,predict
 from .retrieval import retrieve
 from .testgen import plan,pytest_source
 from .runner import isolated,docker_available,trusted_local
-from .demo import DEMO,FIXED,DEMO_CASES
+from .demo import DEMO,FIXED,DEMO_CASES,DISCOUNT_REQUIREMENT,DISCOUNT_BEFORE,DISCOUNT_AFTER,DISCOUNT_CASES
 from . import storage, llm
 
 def hosted():
@@ -60,6 +60,17 @@ def demo_run():
         from .harness import run as run_fixture
         return {"before":run_fixture({"source":DEMO,"cases":DEMO_CASES},quiet=False),"after":run_fixture({"source":FIXED,"cases":DEMO_CASES},quiet=False),"mode":"Built-in trusted fixtures only; no user code executed."}
     return {"before":trusted_local(DEMO,DEMO_CASES),"after":trusted_local(FIXED,DEMO_CASES),"mode":"Built-in trusted fixtures only; no user code executed."}
+@app.get("/api/requirement-demo")
+def requirement_demo():
+    # Execute only immutable project-owned fixture code. No caller-supplied source.
+    from .harness import run as run_fixture
+    before = run_fixture({"source":DISCOUNT_BEFORE,"cases":DISCOUNT_CASES},quiet=False)
+    after = run_fixture({"source":DISCOUNT_AFTER,"cases":DISCOUNT_CASES},quiet=False)
+    def passes(result):
+        return not result["error"] and len(result["results"]) == len(DISCOUNT_CASES) and all(x["status"] == "passed" for x in result["results"])
+    return {"requirement":DISCOUNT_REQUIREMENT,"source":DISCOUNT_BEFORE,"fixed":DISCOUNT_AFTER,"cases":DISCOUNT_CASES,
+            "before":before,"after":after,"gate_before":"passed" if passes(before) else "failed","gate_after":"passed" if passes(after) else "failed",
+            "note":"Fixed demonstration requirement; results verify only these four approved tests."}
 @app.post("/api/analyze")
 def analyze(data:Source):return analysis(data)
 @app.post("/api/compare")

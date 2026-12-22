@@ -237,3 +237,7 @@ Do not describe optional integrations or benchmark evaluation as completed until
 ## Vercel hosted portfolio demo
 
 Import this repository into Vercel as a FastAPI project. The root `app.py` exports the ASGI app. The hosted mode uses ephemeral browser-session history instead of shared SQLite, disables arbitrary code execution and provider-backed LLM calls, and runs only the built-in reviewed regression fixtures. Actual Python AST analysis, scikit-learn risk prediction, test generation, ZIP analysis, TF-IDF retrieval and model metrics run on the backend. Use the local Docker setup for uploaded-code execution. Do not submit confidential code to the public demo.
+
+## Redesigned verification workspace
+
+The redesigned web workspace includes a new overview, responsive light/dark themes, and a runnable requirement-verification example. The checkout requirement specifies a 10% discount for purchases of 1,000 units or more. The original implementation incorrectly excludes exactly 1,000; the corrected implementation passes the same four predefined tests. The website executes only fixed, reviewed code for this demonstration. Its pass/fail indicators apply only to these cases, not to unrestricted software or a full release approval. The desktop monitor, VS Code extension, real-world model validation, mutation testing and ML-driven test prioritization remain future development work.
